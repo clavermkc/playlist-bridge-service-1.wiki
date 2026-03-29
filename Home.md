@@ -10,4 +10,5 @@ password | String | Mot de passe (BCrypt hashed).
 spotify_token | Text | Jeton d'accès actuel (expire toutes les 60 min).
 spotify_refresh | Text | Jeton de rafraîchissement (permanent).
 
+Tous les jetons d'accès (Access & Refresh Tokens) provenant de Spotify et Apple Music sont chiffrés via l'algorithme AES-256 avant d'être persistés dans la base de données PostgreSQL. La clé de déchiffrement est gérée de manière externe via des variables d'environnement sécurisées, garantissant qu'une compromission de la base de données n'expose pas les comptes des utilisateurs.
 </body></html>
