@@ -1,0 +1,1 @@
+Pour garantir l'interopérabilité, Jam4All utilise une structure de données pivot appelée GenericPlaylist. Ce modèle fait abstraction des spécificités des fournisseurs (Spotify, Apple) en se concentrant sur les identifiants universels comme l'ISRC, permettant ainsi une extension facile vers de nouveaux services (Deezer, YouTube) sans modifier la logique de destination.
