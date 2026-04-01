@@ -1,14 +1,65 @@
-# Welcome to the playlist-bridge-service-1 wiki!
+# 🎵 Jam4All – Système d’Authentification
 
-<html><head></head><body><h1 data-path-to-node="4" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">🎵 Wiki Jam4All : Système d'Authentification</h1><p data-path-to-node="5" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Ce document décrit le flux de connexion et de liaison des comptes tiers au sein de l'écosystème <b data-path-to-node="5" data-index-in-node="96" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Jam4All</b>.</p><h2 data-path-to-node="6" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">1. Vue d'ensemble du Workflow</h2><p data-path-to-node="7" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Le processus se déroule en trois grandes étapes pour garantir que l'utilisateur est identifié sur notre SaaS avant de manipuler ses données musicales.</p><h3 data-path-to-node="8" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Étape A : Connexion à Jam4All (Identity)</h3><p data-path-to-node="9" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">L'utilisateur s'authentifie sur l'application via un login classique.</p><ul data-path-to-node="10" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="10,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="10,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Technologie :</b> Spring Security + JWT.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="10,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="10,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Résultat :</b> Le serveur émet un <b data-path-to-node="10,1,0" data-index-in-node="30" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Access Token Jam4All</b> qui identifie l'utilisateur pour toutes ses actions futures.</p></li></ul><h3 data-path-to-node="11" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Étape B : Autorisation Spotify (OAuth2 Flow)</h3><p data-path-to-node="12" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Une fois connecté, l'utilisateur autorise <b data-path-to-node="12" data-index-in-node="42" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Jam4All</b> à accéder à ses données Spotify.</p><ol start="1" data-path-to-node="13" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="13,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="13,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Redirection :</b> L'utilisateur est envoyé vers le portail de connexion Spotify.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="13,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="13,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Consentement :</b> L'utilisateur accepte les permissions (scopes).</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="13,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="13,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Le Callback :</b> Spotify renvoie l'utilisateur vers <code data-path-to-node="13,2,0" data-index-in-node="49" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Jam4All</code> avec un <b data-path-to-node="13,2,0" data-index-in-node="65" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Code d'autorisation</b> temporaire dans l'URL.</p></li></ol><h3 data-path-to-node="14" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Étape C : Échange et Persistance (Database)</h3><p data-path-to-node="15" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">C'est la phase finale où le serveur sécurise l'accès longue durée.</p><ol start="1" data-path-to-node="16" style="padding-inline-start: 32px; font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="16,0,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="16,0,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Échange :</b> Le serveur <code data-path-to-node="16,0,0" data-index-in-node="21" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Jam4All</code> échange ce code contre un <code data-path-to-node="16,0,0" data-index-in-node="55" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">access_token</code> (clé de lecture) et un <code data-path-to-node="16,0,0" data-index-in-node="91" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">refresh_token</code> (clé de renouvellement).</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="16,1,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="16,1,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Liaison :</b> Le serveur récupère l'ID de l'utilisateur via le <b data-path-to-node="16,1,0" data-index-in-node="59" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">JWT Jam4All</b>.</p></li><li style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><p data-path-to-node="16,2,0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><b data-path-to-node="16,2,0" data-index-in-node="0" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Sauvegarde :</b> Les tokens Spotify sont enregistrés dans la table <code data-path-to-node="16,2,0" data-index-in-node="63" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">users</code> de la base de données.</p></li></ol><hr data-path-to-node="17" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;"><h2 data-path-to-node="18" style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">2. Structure de la Base de Données</h2><p data-path-to-node="19" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Pour supporter ce flux, l'entité <code data-path-to-node="19" data-index-in-node="33" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">User</code> de <b data-path-to-node="19" data-index-in-node="41" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important;">Jam4All</b> est structurée ainsi :</p>
+## 1. Vue d’ensemble
 
-Colonne | Type | Description
--- | -- | --
-id | UUID | Identifiant unique Jam4All.
-username | String | Nom d'utilisateur / Email.
-password | String | Mot de passe (BCrypt hashed).
-spotify_token | Text | Jeton d'accès actuel (expire toutes les 60 min).
-spotify_refresh | Text | Jeton de rafraîchissement (permanent).
+Le système d’authentification de Jam4All repose sur une séparation claire entre :
 
-Tous les jetons d'accès (Access & Refresh Tokens) provenant de Spotify et Apple Music sont chiffrés via l'algorithme AES-256 avant d'être persistés dans la base de données PostgreSQL. La clé de déchiffrement est gérée de manière externe via des variables d'environnement sécurisées, garantissant qu'une compromission de la base de données n'expose pas les comptes des utilisateurs.
-</body></html>
+- l’identité interne (User)
+- les connexions aux plateformes externes (PlatformAccount)
+
+Le workflow se déroule en trois étapes principales.
+
+---
+
+## 2. Étape A : Authentification Jam4All
+
+L’utilisateur se connecte via un système classique.
+
+**Technologies :**
+
+- Spring Security
+- JWT
+
+**Résultat :**
+
+- génération d’un Access Token Jam4All
+- accès sécurisé aux endpoints backend
+
+---
+
+## 3. Étape B : Autorisation OAuth2
+
+L’utilisateur connecte une plateforme externe (ex: Spotify).
+
+**Processus :**
+
+1. redirection vers la plateforme
+2. acceptation des permissions (scopes)
+3. retour avec un authorization code
+
+---
+
+## 4. Étape C : Échange et persistance
+
+Le backend :
+
+1. échange le code contre :
+   - access_token
+   - refresh_token
+
+2. identifie l’utilisateur via le JWT
+
+3. crée ou met à jour un PlatformAccount
+
+---
+
+## 5. Modèle de données
+
+### User
+
+```text
+User
+- id (UUID)
+- email
+- password (BCrypt)
+- created_at
