@@ -63,3 +63,4 @@ User
 - email
 - password (BCrypt)
 - created_at
+User 1 ──── N PlatformAccount
